@@ -1,0 +1,126 @@
+<div ng-if="!wikiCtrl.error" class="maia-col-10 ng-scope">
+<h1>Customizing the choose button</h1>
+
+<p>You can use any clickable widget to open the choose file dialog, <a href="http://gwtupload.googlecode.com/svn/site/apidocs/core/gwtupload/client/DecoratedFileUpload.html">DecoratedFileUpload</a> does the work of hiding the default browser button.</p>
+
+<h3>Using css</h3>
+GwtUpload comes with 3 decorated widgets: Button, Label and Anchor
+    ```java
+    SingleUploader u = new SingleUploader(FileInputType.LABEL);
+    // Set the classname you want to use in the css file
+    u.getWidget().setStyleName("customButton"); 
+    // Set the size of the bg image you want to use
+    u.getWidget().setSize("159px", "27px");
+    RootPanel.get().add(u);
+    ```
+
+```css
+ .customButton {
+   background: url(images/chooseFile.png);
+   font-size: 0px;
+   color: white;
+ }
+ .customButton-over {
+   background: url(images/chooseFileO.png);
+ }
+```
+
+<h3>Implementing your own widget</h3>
+
+You can provide your own widget, but be sure that:
+1. Your widget implements <code>HasClickHandlers</code>
+2. Optionally you can implement <code>HasMouseOverHandlers</code> and <code>HasMouseOutHandlers</code>
+
+```java
+public class MyFancyLookingButton extends Composite implements HasClickHandlers {
+    DecoratorPanel widget = new DecoratorPanel();
+
+    public MyFancyLookingButton() {
+      DecoratorPanel widget = new DecoratorPanel();
+      initWidget(widget);
+      widget.setWidget(new HTML("Choose ..."));
+    }
+
+    public HandlerRegistration addClickHandler(ClickHandler handler) {
+      return addDomHandler(handler, ClickEvent.getType());
+    }
+}
+
+MyFancyLookingButton button = new MyFancyLookingButton();
+SingleUploader uploader = new SingleUploader(FileInputType.CUSTOM.with(button));
+RootPanel.get().add(uploader);
+```
+
+<h1>Customizing progress bar</h1>
+
+<h3>Using css</h3>
+There are set of classes you can use in your css files to change default progress bar appearance
+
+```css
+/* Main container */
+.GWTUpld .prgbar {
+  height: 12px;
+  width: 100px;
+}</p>
+
+/* background */
+.GWTUpld .prgbar-back {
+  background: #ffffff;
+  border: 1px solid #999999;
+  overflow: hidden;
+  padding: 1px;
+}
+
+/* done */
+.GWTUpld .prgbar-done {
+  background: #d4e4ff;
+  font-size: 0;
+  height: 100%;
+  float: left;
+}
+```
+
+<h3>Implementing your own widget</h3>
+
+<ol>
+<li>Create your customized progress bar implementing <code>HasProgress</code>.</li>
+<li>Create your own version of <code>IUploadStatus</code> extending <code>BaseUploadStatus</code> and set your progress bar in the constructor.</li>
+</ol>
+
+```java
+  // progress bar using HTML5  tag
+  // Note that it does not works in earlier versions to IE10.
+  public static class MyProgressBar extends Widget implements HasProgress {
+    public MyProgressBar() {
+      setElement(Document.get().createElement("progress"));
+    }
+    public void setProgress(long done, long total) {
+      getElement().setAttribute("max", "" + total);
+      getElement().setAttribute("value", "" + done);
+    }
+  }
+
+public static class MyUploadStatus extends BaseUploadStatus {
+    public MyStatusBar() {
+      setProgressWidget(new MyProgressBar());
+    }
+}
+
+SingleUploader uploader = new SingleUploader(FileInputType.BUTTON, new MyStatusBar());
+  RootPanel.get().add(uploader);
+```
+
+<h1>Questions</h1>
+
+<p>Send emails to the group <a href="http://groups.google.com/group/gwtupload">gwtupload@googlegroups.com</a> to ask for help.</p>
+
+<p>The group is public and it is indexed, so anyone should find and read your questions/answers.</p>
+
+<p><strong>IMPORTANT!</strong> Comments in this page will be ignored, please use the mailing list.</p>
+
+<p>Thank you.</p>
+
+<hr>
+
+<p><em>©2011 <a href="http://manolocarrasco.blogspot.com">Manuel Carrasco Moñino</a></em></p>
+        </div>
