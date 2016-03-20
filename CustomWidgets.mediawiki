@@ -28,9 +28,10 @@ GwtUpload comes with 3 decorated widgets: Button, Label and Anchor
 <h3>Implementing your own widget</h3>
 
 You can provide your own widget, but be sure that:
-1. Your widget implements <code>HasClickHandlers</code>
-2. Optionally you can implement <code>HasMouseOverHandlers</code> and <code>HasMouseOutHandlers</code>
-
+<ol>
+<li>Your widget implements <code>HasClickHandlers</code> </li>
+<li>Optionally you can implement <code>HasMouseOverHandlers</code> and <code>HasMouseOutHandlers</code></li>
+</ol>
 ```java
 public class MyFancyLookingButton extends Composite implements HasClickHandlers {
     DecoratorPanel widget = new DecoratorPanel();
